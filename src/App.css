@@ -1,38 +1,94 @@
-.App {
-  text-align: center;
+
+/* ==== GENERAL APP CONTAINER ==== */
+.app-container {
+  font-family: 'Arial', sans-serif; /* Default font for the app */
+  text-align: center;              /* Center-aligns text for most screens */
+  padding: 20px;                    /* Adds space inside the container */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ==== NAME INPUT SCREEN ==== */
+.name-screen input {
+  padding: 10px;      /* Space inside the input field */
+  font-size: 1rem;    /* Text size */
+  margin-top: 10px;   /* Space between the input and elements above it */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.name-screen button {
+  margin-top: 10px;   /* Space between button and elements above it */
+  padding: 10px 20px; /* Padding: vertical 10px, horizontal 20px */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* ==== MAILBOX IMAGE ==== */
+.mailbox-screen img {
+  width: 150px;                     /* Mailbox size */
+  cursor: pointer;                  /* Cursor changes to pointer on hover */
+  transition: transform 0.3s ease;  /* Smooth animation for hover scaling */
+}
+
+.mailbox-screen img:hover {
+  transform: scale(1.05); /* Slight zoom-in when hovering */
+}
+
+/* ==== LETTER SCREEN CONTAINER ==== */
+.letter-screen {
+  display: flex;               /* Flex layout for centering */
+  justify-content: center;     /* Center horizontally */
+  align-items: center;         /* Center vertically */
+  height: 90vh;                 /* Takes up 90% of viewport height */
+}
+
+/* ==== PAGE BACKGROUND ==== */
+body {
+  background-color: #f2f2f2; /* Light gray background for contrast */
+  margin: 0;                 /* Removes default page margin */
+}
+
+/* ==== ALTERNATE LETTER SCREEN LAYOUT ==== */
+/* (Overrides the earlier .letter-screen if loaded after it) */
+.letter-screen {
+  display: flex;              
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  height: 100vh; /* Full viewport height */
+  padding: 15px; /* Space between letter and screen edges */
 }
 
-.App-link {
-  color: #61dafb;
+/* ==== LETTER (PAPER) STYLE ==== */
+.letter {
+  background: linear-gradient(to bottom, #fffdf8, #fff8e7); /* Subtle gradient for paper texture */
+  border: 2px solid #ccc;                                   /* Light border */
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);                 /* Soft shadow for depth */
+  padding: 20px;                                             /* Space inside the letter */
+  width: 90%;                                                /* Responsive width */
+  max-width: 350px;                                          /* Prevents it from getting too wide */
+  border-radius: 10px;                                       /* Rounded corners */
+
+  /* Animation starting state */
+  opacity: 0;                       /* Fully transparent initially */
+  transform: translateY(80px);      /* Starts slightly below its final position */
+  transition: all 0.6s ease;        /* Smooth transition for animation */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ==== LETTER ANIMATION ACTIVE ==== */
+.letter.slide-in {
+  opacity: 1;               /* Fully visible */
+  transform: translateY(0); /* Moves into final position */
+}
+
+/* ==== LETTER TEXT ==== */
+.letter p {
+  color: #222;         /* Darker text for readability */
+  line-height: 1.5;    /* Comfortable line spacing */
+  text-align: left;    /* Aligns letter content like traditional text */
+}
+
+/* ==== NEXT BUTTON ==== */
+.next-button {
+  display: block;             /* Makes button a block element for easier centering */
+  margin: 20px auto 0;         /* Centers horizontally, space above */
+  padding: 10px;               /* Clickable padding */
+  font-size: 1.5rem;           /* Larger icon/text size */
+  background: none;            /* No background (transparent) */
+  border: none;                /* No border */
+  cursor: pointer;             /* Pointer cursor on hover */
 }

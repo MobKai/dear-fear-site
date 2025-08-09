@@ -1,0 +1,39 @@
+.letter-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  
+  /* Base state for the mini letters: invisible and slightly moved down */
+  .mini-letter {
+    background: #fff8e7;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  
+    /* Animation starting state */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.5s ease;
+  }
+  
+  /* This is the final state once slide-in is applied */
+  .mini-letter.slide-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+
+  .mini-letter:hover {
+    transform: scale(1.05);
+  }
+
+  
+  
